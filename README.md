@@ -61,15 +61,39 @@ dotnet build BtFlick.sln
 dotnet test BtFlick.sln
 ```
 
+## Install
+
+```powershell
+.\scripts\install.ps1 -Launch
+```
+
+Publishes if needed, copies the exe to `%LOCALAPPDATA%\Programstflick`, and
+creates a Desktop shortcut and a Startup shortcut. No admin rights, no MSI, no
+registry — one file and two `.lnk`s, all inside your own profile.
+
+The copy matters: a shortcut pointing into `bin\Release` breaks the first time
+anyone runs `dotnet clean`, and it breaks *silently* — the icon stays on the
+desktop and just stops working.
+
+| Flag | Effect |
+|---|---|
+| `-NoStartup` | Don't launch at logon. |
+| `-NoDesktop` | No Desktop shortcut. |
+| `-InstallDir <path>` | Install somewhere else. |
+| `-Launch` | Start btflick when done. |
+
+The Startup shortcut uses the same name and folder as the tray menu's **Start
+with Windows** toggle, so the two agree about whether autostart is on. Untick it
+there, or delete the `.lnk`, to undo. Reinstalling never overwrites an existing
+`btflick.config.json`.
+
 ## Publish a single exe
 
 ```powershell
 dotnet publish src\BtFlick.App\BtFlick.App.csproj -c Release
 ```
 
-The result is one self-contained `btflick.exe` with no installer. Copy it
-anywhere, run it, and use the tray menu's **Start with Windows** to drop a
-shortcut in your Startup folder.
+One self-contained `btflick.exe`, about 75 MB, needing no runtime.
 
 ## Using it
 
@@ -143,6 +167,7 @@ src/BtFlick.Core/Diagnostics  Native call-chain probes used to produce the Phase
 src/BtFlick.App          WPF tray app and popup.
 src/BtFlick.Diagnostics  btflick-diag, the Phase 0 standby diagnostic.
 tests/BtFlick.Core.Tests Unit tests. No radio required.
+scripts/install.ps1      Installs the exe and creates the shortcuts.
 scripts/make-icons.py    Regenerates the tray icons.
 docs/                    Architecture and diagnostic notes.
 ```
