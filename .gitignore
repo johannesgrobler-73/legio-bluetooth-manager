@@ -26,3 +26,21 @@ out/
 node_modules/
 .npm
 *.tsbuildinfo
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+artifacts/
+TestResults/
+
+# btflick runtime files
+btflick.config.json
+btflick.log
+standby-log.csv
+
+# Python
+__pycache__/
+*.py[cod]
