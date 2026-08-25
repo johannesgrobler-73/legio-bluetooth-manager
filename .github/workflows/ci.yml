@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    # WPF and the WinRT projection both need Windows.
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore BtFlick.sln
+
+      - name: Build
+        run: dotnet build BtFlick.sln --configuration Release --no-restore
+
+      # No test touches a radio, so this is safe on a hosted runner.
+      - name: Test
+        run: dotnet test BtFlick.sln --configuration Release --no-build --verbosity normal
+
+      - name: Publish single exe
+        run: dotnet publish src/BtFlick.App/BtFlick.App.csproj --configuration Release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: btflick
+          path: src/BtFlick.App/bin/Release/net8.0-windows10.0.19041.0/win-x64/publish/btflick.exe
+          if-no-files-found: error
