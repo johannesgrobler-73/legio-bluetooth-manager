@@ -67,7 +67,7 @@ dotnet test BtFlick.sln
 .\scripts\install.ps1 -Launch
 ```
 
-Publishes if needed, copies the exe to `%LOCALAPPDATA%\Programstflick`, and
+Publishes if needed, copies the exe to `%LOCALAPPDATA%\Programs\btflick`, and
 creates a Desktop shortcut and a Startup shortcut. No admin rights, no MSI, no
 registry — one file and two `.lnk`s, all inside your own profile.
 
